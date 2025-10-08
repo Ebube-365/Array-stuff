@@ -1,0 +1,90 @@
+import random
+import os#cba anymore
+import time#cba anymore
+# designer inputed constants
+numOfTools = 2
+# scales
+Fmaj = ["F","G","A","Bb","C","D","E",]
+Cmaj = ["C","D","E","F","G","A","B",]
+Gmaj = ["G","A","B","C","D","E","F#",]
+Dmaj = ["D","E","F#","G","A","B","C#",]
+Amaj = ["A","B","C#","D","E","F#","G#",]
+Emaj = ["E","F#","G#","A","B","C#","D#",]
+Bmaj = ["B","C#","D#","E","F#","G#","A#",]
+scales = [Cmaj,Dmaj,Emaj,Fmaj,Gmaj,Amaj,Bmaj,]
+melody = []#melody
+
+def ValError():
+    print("\n\nSorry,\nplease try again and enter a number that is a valid integer.")
+def RangeError():
+    print("\n\nSorry,\nplease try again and enter a number in the specified range.")
+    
+print("]>-|}Musical Helper{|-<[")
+while True:
+    try:
+        toolChoice = int(input("\n\nWould you like to use the:\n\n  -|Melody Prompter|- [1]\n  -|Rhythm Read Helper|- [2:Currently in progress]\n: "))#space of 2
+        if toolChoice >= 1 and toolChoice <= numOfTools:
+            break
+        else:
+            RangeError()
+    except ValueError:
+        ValError()
+        continue
+
+
+if toolChoice == 1:
+    print("\n-|Melody Prompter|- selected")
+    while True:#start
+        try:
+            scaleType = int(input("\nPick a scale\nC Major        [1]\nD Major        [2]\nE Major        [3]\nF Major        [4]\nG Major        [5]\nA Major        [6]\nB Major        [7]\n:"))
+            if scaleType <1 or scaleType >7:
+                RangeError()
+            else:
+                break
+        except ValueError:
+            ValError()
+            continue
+    while True:
+            try:
+                melodyLength = int(input("\nHow long of a prompt do you want?: "))
+                if melodyLength <=0:
+                    print("\n\nSorry,\nplease try again and enter a number that is above 0. ")
+                else:
+                    break
+            except ValueError:
+                
+                ValError()
+                continue
+    print("Here is your prompt in "+str(scales[scaleType-1][0])+" with "+str(melodyLength)+" notes.\n")
+    melody.clear()
+    
+    for i in range(melodyLength):
+        nextNote = random.randint(1,100)
+        if nextNote <= 24:#24% chance for scale degree 1
+            melody.append(scales[scaleType-1][0])
+        elif nextNote <= 43:#19% chance for scale degree 5
+            melody.append(scales[scaleType-1][4])
+        elif nextNote <= 58:#15% chance for scale degree 3
+            melody.append(scales[scaleType-1][2])
+        elif nextNote <= 72:#14% chance for scale degree 4
+            melody.append(scales[scaleType-1][3])
+        elif nextNote <= 85:#13% chance for scale degree 6
+            melody.append(scales[scaleType-1][5])
+        elif nextNote <= 93:#8% chance for scale degree 2
+            melody.append(scales[scaleType-1][1])
+        elif nextNote <= 100:#7% chance for scale degree 7
+            melody.append(scales[scaleType-1][6])
+        else:
+            print("You broke it somehow")
+    print(melody)
+    #1534627 scale degree order of priority
+    #24+19+15+14+13+8+7 percentage note proirity
+    #29+20+15+11+9+7+4+5 melody intervals(last is a unison) cba anymore
+#scale length
+
+elif toolChoice == 2:
+    print("\n-|Rhythm Read Helper|- selected")
+    print("\nSorry,\nthe rest is coming soon")
+
+else:
+    print("\nSome sort of error or mistake happened idk")
